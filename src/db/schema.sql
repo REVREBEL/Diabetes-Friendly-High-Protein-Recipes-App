@@ -11,8 +11,6 @@ CREATE TABLE user_clinical_profile (
   id TEXT PRIMARY KEY,                         -- UUIDv7
   household_id TEXT NOT NULL,
   display_name TEXT NOT NULL,
-  role TEXT NOT NULL DEFAULT 'cook'
-    CHECK (role IN ('cook', 'caregiver_planner')),
   diabetes_type TEXT NOT NULL
     CHECK (diabetes_type IN ('type_1', 'type_2', 't1d', 't2d', 'lada', 'prediabetes', 'none')),
   age_band TEXT NOT NULL DEFAULT 'under_50'

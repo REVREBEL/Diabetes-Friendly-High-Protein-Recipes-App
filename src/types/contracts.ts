@@ -135,7 +135,6 @@ export interface ClinicalProfile {
   id: UUIDv7;
   householdId: UUIDv7;
   displayName: string;
-  role: 'cook' | 'caregiver_planner';
   diabetesType: DiabetesType;
   ageBand: 'under_50' | '50_plus';
   carbBasis: CarbBasis;

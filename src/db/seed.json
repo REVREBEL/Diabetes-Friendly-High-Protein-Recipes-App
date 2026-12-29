@@ -4,8 +4,7 @@
     {
       "id": "01940f00-0001-7000-8000-000000000001",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "displayName": "Mom (T2D High-Protein)",
-      "role": "cook",
+      "displayName": "Primary Profile (T2D High-Protein)",
       "diabetesType": "type_2",
       "ageBand": "50_plus",
       "carbBasis": "total_including_fiber",
@@ -18,7 +17,10 @@
         "sodiumMaxMgPerMeal": 750,
         "saturatedFatMaxPctKcal": 10
       },
-      "allergens": ["peanuts", "lupin"],
+      "allergens": [
+        "peanuts",
+        "lupin"
+      ],
       "halalStrictness": "off",
       "comorbidities": {
         "nonDialysisCkdG3ToG5": false,
@@ -38,8 +40,7 @@
     {
       "id": "01940f00-0001-7000-8000-000000000002",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "displayName": "Caregiver / Planner",
-      "role": "caregiver_planner",
+      "displayName": "Household Member (Prediabetes)",
       "diabetesType": "prediabetes",
       "ageBand": "under_50",
       "carbBasis": "total_including_fiber",
@@ -111,7 +112,9 @@
       "storeChain": "KROGER #412",
       "canonicalChainId": "kroger",
       "purchasedAt": "2026-12-28T17:15:00Z",
-      "imageUrls": ["/mock-receipt-kroger.svg"],
+      "imageUrls": [
+        "/mock-receipt-kroger.svg"
+      ],
       "isPanoramicStitch": false,
       "isEstimatedCheckout": false,
       "documentOrderStatus": "final_settled",
@@ -147,7 +150,9 @@
           "ocrConfidence": 0.96,
           "needsReview": true,
           "reviewStatus": "needs_review",
-          "hitlReasons": ["macro_variance"],
+          "hitlReasons": [
+            "macro_variance"
+          ],
           "macroVarianceFlagged": true,
           "carbSpreadPer100g": 15.4,
           "proteinSpreadPer100g": 6.8,
@@ -159,7 +164,9 @@
               "similarityScore": 0.91,
               "carbsPer100g": 3.6,
               "proteinPer100g": 10.3,
-              "allergens": ["milk"],
+              "allergens": [
+                "milk"
+              ],
               "halalStatus": "halal"
             },
             {
@@ -169,7 +176,9 @@
               "similarityScore": 0.86,
               "carbsPer100g": 19.0,
               "proteinPer100g": 4.3,
-              "allergens": ["milk"],
+              "allergens": [
+                "milk"
+              ],
               "halalStatus": "halal"
             }
           ],
@@ -280,7 +289,9 @@
             "similarityScore": 0.97,
             "carbsPer100g": 3.6,
             "proteinPer100g": 10.3,
-            "allergens": ["milk"],
+            "allergens": [
+              "milk"
+            ],
             "halalStatus": "halal"
           },
           "candidates": [],
@@ -440,9 +451,11 @@
           "timerSeconds": 180
         }
       ],
-      "giPrepModifiers": ["Cook edamame pasta al dente to preserve lower glycemic response"],
+      "giPrepModifiers": [
+        "Cook edamame pasta al dente to preserve lower glycemic response"
+      ],
       "foodSequencingTip": "Enjoy broccoli florets and chicken first, followed by the edamame pasta.",
-      "personalMealAndMedicationNotes": "Mom liked extra lemon zest; 15-min walk after dinner.",
+      "personalMealAndMedicationNotes": "Liked extra lemon zest; 15-min walk after dinner.",
       "nutritionPerServing": {
         "caloriesKcal": 465,
         "totalCarbsG": 24.0,
@@ -671,7 +684,9 @@
           "timerSeconds": 180
         }
       ],
-      "giPrepModifiers": ["Cook pasta al dente"],
+      "giPrepModifiers": [
+        "Cook pasta al dente"
+      ],
       "nutritionPerServing": {
         "caloriesKcal": 420,
         "totalCarbsG": 18.0,
@@ -843,7 +858,9 @@
       "foodId": "broccoli_florets",
       "displayName": "Broccoli Florets",
       "aisle": "Produce",
-      "recipeNames": ["Lemon Herb Chicken & Edamame Spaghetti"],
+      "recipeNames": [
+        "Lemon Herb Chicken & Edamame Spaghetti"
+      ],
       "requiredRawQty": 200,
       "requiredUnit": "g",
       "targetWeightG": 340,
@@ -864,7 +881,9 @@
       "foodId": "edamame_spaghetti_dry",
       "displayName": "Organic Edamame Spaghetti",
       "aisle": "Pasta & Grains",
-      "recipeNames": ["Lemon Herb Chicken & Edamame Spaghetti"],
+      "recipeNames": [
+        "Lemon Herb Chicken & Edamame Spaghetti"
+      ],
       "requiredRawQty": 112,
       "requiredUnit": "g",
       "targetWeightG": 227,

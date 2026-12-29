@@ -31,7 +31,7 @@ Treat these files as the single source of truth:
 ---
 
 ## 3. Surface Layouts & Interaction Patterns
-- **Desktop 4-Zone Shell (`≥1024px`):**
+- **Responsive Shell (`≥1024px` Desktop / `≤640px` Mobile):**
   - **Zone A (Collapsible Rail):** Primary navigation + persistent **Active Clinical Profile Pill** (e.g., `T2D · 30g+ Protein · Total Carbs · No Peanuts/Lupin`).
   - **Zone B (Fluid Center Canvas):** Split-screen Receipt Review Workbench or Planner grid.
   - **Zone C (Resizable Right Drawer):** Macro/Glycemic Profile Inspector & Recipe-to-List Diff panel.
@@ -40,7 +40,7 @@ Treat these files as the single source of truth:
   - Left 42% receipt image with **outline-style bounding boxes** (never opaque highlights); Right 58% WAI-ARIA `role="grid"` with **roving tabindex** and keyboard triage (`↑/↓`, `Enter`, `A`, `M`, `X`, `[/]`, `Cmd/Ctrl+Enter`).
   - **Fixed Column Order:** `[Status] · [Raw Receipt Text] · [Mapped Ingredient / SKU] · [Qty & Normalized Weight] · [Net Price & Discount] · [Storage Zone & Est. Shelf Life] · [Action]`.
   - Render `needs_review` status with an **amber diamond icon** and a hover tooltip showing the macro-variance rationale (e.g., `"Ambiguous yogurt: 3.6 g vs. 19.0 g carbs / 100 g"`).
-- **Mobile Companion (`≤640px`):**
+- **Mobile Viewports (`≤640px`):**
   - Symmetrical **5-slot bottom navigation bar** clustered in the lower thumb arc: **Shop**, **Pantry**, **Capture**, **Cook**, **Plan**.
   - **≥48px** minimum tap target height on all rows, checkboxes, and action chips, with **expanded hit padding toward screen edges and corners** where thumb reach accuracy drops.
   - **18–20px** body copy in Cook Mode with Screen Wake Lock (`visibilitychange` re-acquire) and a visible `"Screen Awake"` indicator.

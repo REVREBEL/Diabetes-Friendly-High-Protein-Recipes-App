@@ -1,6 +1,6 @@
 # Diabetes-Friendly High-Protein Recipe, Pantry & Receipt App (v1 Starter)
 
-A starter framework for building the **Responsive Web App (Desktop & Mobile)** frontend in **Google AI Studio**, backed by a unified SQLite schema (`src/db/schema.sql`), strict TypeScript contracts (`src/types/contracts.ts`), and deterministic mock data (`src/db/seed.json`) ready to transition to a hosted backend.
+A starter framework for building the **At-Home Android + Desktop Caregiver Workbench** frontend in **Google AI Studio**, backed by a unified SQLite schema (`src/db/schema.sql`), strict TypeScript contracts (`src/types/contracts.ts`), and deterministic mock data (`src/db/seed.json`) ready to transition to a hosted backend.
 
 ## Repository Layout
 
@@ -34,7 +34,7 @@ Import this repository into **Google AI Studio** and use this as your first prom
 > Read `docs/APPLICATION_PROFILE.md`, `docs/App Schema & Capability Checklist.md`, `docs/AI_STUDIO_RULES.md`, `src/types/contracts.ts`, and `src/db/seed.json` (skip `docs/Diabetes Recipe & Receipt App.md` to preserve context).
 > Wire the UI exclusively to `src/services/mockApiClient.ts` and `src/services/uploadQueue.ts`.
 > Do not compute nutrition, glycemic load, yield, checksum, or insulin math in React components—render precomputed values from `mockApiClient`.
-> Build all 6 routes defined in `docs/APPLICATION_PROFILE.md`: `/receipts/:id/review`, `/planner`, `/shop`, `/pantry`, `/receipts/upload`, and `/recipes/:id/cook`.
+> Build all 6 routes defined in `docs/APPLICATION_PROFILE.md`: `/receipts/:id/review`, `/planner`, `/m/shop`, `/m/pantry`, `/m/receipt-upload`, and `/m/recipes/:id/cook`.
 
 ## Step 2: Transition to a Real Hosted SQLite Backend Later
 

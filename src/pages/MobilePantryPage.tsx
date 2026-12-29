@@ -60,7 +60,7 @@ export const MobilePantryPage: React.FC = () => {
         deltaQty: 0,
         unit: item.unit,
         newStorageLocation: 'freezer',
-        deviceId: 'web-client',
+        deviceId: 'mobile-companion',
       });
     }
     await refreshAll();
@@ -77,7 +77,7 @@ export const MobilePantryPage: React.FC = () => {
         eventType: 'MANUAL_AUDIT',
         deltaQty: -item.quantity,
         unit: item.unit,
-        deviceId: 'web-client',
+        deviceId: 'mobile-companion',
       });
     }
     await refreshAll();
@@ -118,9 +118,9 @@ export const MobilePantryPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-5xl p-4 lg:p-6 space-y-5">
+    <div className="mx-auto max-w-xl p-4 space-y-4">
       <header className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h1 className="text-xl font-bold tracking-tight text-[#111827]">
               Expiry-First Pantry
@@ -133,7 +133,7 @@ export const MobilePantryPage: React.FC = () => {
             type="button"
             disabled={scanning}
             onClick={() => void handleFridgeScan()}
-            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg bg-[#0072B2] px-4 text-xs font-semibold text-white hover:bg-[#005485] disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg bg-[#0072B2] px-3.5 text-xs font-semibold text-white hover:bg-[#005485] disabled:opacity-50"
           >
             <Camera className="h-4 w-4" aria-hidden="true" />
             {scanning ? 'Scanning…' : 'Fridge Photo Scan'}
@@ -195,17 +195,17 @@ export const MobilePantryPage: React.FC = () => {
           <button
             type="button"
             onClick={confirmScanDeck}
-            className="min-h-[48px] w-full sm:w-auto sm:px-6 rounded-lg bg-[#0072B2] text-sm font-semibold text-white hover:bg-[#005485]"
+            className="min-h-[48px] w-full rounded-lg bg-[#0072B2] text-sm font-semibold text-white hover:bg-[#005485]"
           >
             Confirm Selected Items
           </button>
         </section>
       )}
 
-      {/* Responsive Inventory Cards Grid */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* Inventory Rows */}
+      <div className="space-y-3">
         {pantryItems.length === 0 ? (
-          <div className="md:col-span-2 rounded-xl border border-[#DCE2EA] bg-white p-6 text-center text-sm text-[#4B5563]">
+          <div className="rounded-xl border border-[#DCE2EA] bg-white p-6 text-center text-sm text-[#4B5563]">
             Pantry is empty. Commit a receipt or scan your fridge to populate items.
           </div>
         ) : (
@@ -214,36 +214,34 @@ export const MobilePantryPage: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-xl border border-[#DCE2EA] bg-white p-4 space-y-3"
+                className="rounded-xl border border-[#DCE2EA] bg-white p-4 space-y-3"
               >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <h2 className="text-base font-bold text-[#111827] leading-snug">
-                        {item.displayName}
-                      </h2>
-                      <p className="mt-0.5 text-xs text-[#4B5563] tabular-nums">
-                        {item.quantity} {item.unit} · {item.storageLocation.toUpperCase()} · Exp{' '}
-                        {formatShortDate(item.foodKeeperExpiresAt)}
-                      </p>
-                    </div>
-                    <span
-                      className={`shrink-0 inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-semibold ${badge.cls}`}
-                    >
-                      <Clock className="h-3 w-3" aria-hidden="true" />
-                      {badge.label}
-                    </span>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h2 className="text-base font-bold text-[#111827] leading-snug">
+                      {item.displayName}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#4B5563] tabular-nums">
+                      {item.quantity} {item.unit} · {item.storageLocation.toUpperCase()} · Exp{' '}
+                      {formatShortDate(item.foodKeeperExpiresAt)}
+                    </p>
                   </div>
-
-                  {item.firstHourFreezeRecommended && item.storageLocation === 'fridge' && (
-                    <div className="flex items-center gap-2 rounded-lg border border-[#0072B2]/35 bg-[#0072B2]/8 px-3 py-2 text-xs font-medium text-[#005485]">
-                      <Snowflake className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      First-Hour Freeze recommended: raw meat/fish has a 1–2 day fridge clock.
-                    </div>
-                  )}
+                  <span
+                    className={`shrink-0 inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-semibold ${badge.cls}`}
+                  >
+                    <Clock className="h-3 w-3" aria-hidden="true" />
+                    {badge.label}
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-1">
+                {item.firstHourFreezeRecommended && item.storageLocation === 'fridge' && (
+                  <div className="flex items-center gap-2 rounded-lg border border-[#0072B2]/35 bg-[#0072B2]/8 px-3 py-2 text-xs font-medium text-[#005485]">
+                    <Snowflake className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    First-Hour Freeze recommended: raw meat/fish has a 1–2 day fridge clock.
+                  </div>
+                )}
+
+                <div className="grid grid-cols-3 gap-2">
                   <Link
                     to="/planner"
                     className="inline-flex min-h-[48px] items-center justify-center gap-1 rounded-lg bg-[#009E73] px-2 text-xs font-semibold text-white hover:bg-[#006B4E]"

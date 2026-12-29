@@ -253,7 +253,7 @@ export const PlannerPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-lg font-bold tracking-tight text-[#111827]">
-              Meal Planner &amp; Diff Workbench
+              Meal Planner
             </h1>
             <p className="text-xs text-[#4B5563]">
               Deterministic 4-pillar ranking · {carbBasisRegionNote(carbBasis)}
@@ -548,7 +548,7 @@ export const PlannerPage: React.FC = () => {
                         </button>
                         {!blocked && (
                           <Link
-                            to={`/recipes/${recipe.id}/cook`}
+                            to={`/m/recipes/${recipe.id}/cook`}
                             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#009E73] px-3.5 text-xs font-semibold text-white hover:bg-[#006B4E]"
                           >
                             <ChefHat className="h-3.5 w-3.5" aria-hidden="true" />
@@ -762,7 +762,7 @@ export const PlannerPage: React.FC = () => {
                       </ol>
                     </div>
                     <p className="text-[11px] text-[#4B5563]">
-                      Cook Mode link: /recipes/{selectedRecipe.id}/cook
+                      Mobile Cook Mode link: /m/recipes/{selectedRecipe.id}/cook
                     </p>
                   </div>
 

@@ -67,35 +67,35 @@ export const CommandPalette: React.FC = () => {
       },
       {
         id: 'nav-shop',
-        group: 'Navigate',
+        group: 'Mobile Companion',
         label: 'Smart Shopping List',
-        hint: '/shop',
+        hint: '/m/shop',
         icon: <ShoppingCart className="h-4 w-4 text-[#009E73]" />,
-        action: () => navigate('/shop'),
+        action: () => navigate('/m/shop'),
       },
       {
         id: 'nav-pantry',
-        group: 'Navigate',
+        group: 'Mobile Companion',
         label: 'Expiry-First Pantry',
-        hint: '/pantry',
+        hint: '/m/pantry',
         icon: <Refrigerator className="h-4 w-4 text-[#0072B2]" />,
-        action: () => navigate('/pantry'),
+        action: () => navigate('/m/pantry'),
       },
       {
         id: 'nav-capture',
-        group: 'Navigate',
+        group: 'Mobile Companion',
         label: 'Receipt Capture & Upload',
-        hint: '/receipts/upload',
+        hint: '/m/receipt-upload',
         icon: <Camera className="h-4 w-4 text-[#E69F00]" />,
-        action: () => navigate('/receipts/upload'),
+        action: () => navigate('/m/receipt-upload'),
       },
       {
         id: 'nav-cook',
-        group: 'Navigate',
+        group: 'Mobile Companion',
         label: 'Hands-Free Cook Mode',
-        hint: '/recipes/:id/cook',
+        hint: '/m/recipes/:id/cook',
         icon: <ChefHat className="h-4 w-4 text-[#009E73]" />,
-        action: () => navigate(`/recipes/${firstRecipeId}/cook`),
+        action: () => navigate(`/m/recipes/${firstRecipeId}/cook`),
       },
     ];
 
@@ -107,7 +107,7 @@ export const CommandPalette: React.FC = () => {
           label: r.title,
           hint: `${r.nutritionPerServing.proteinG}g P · GL ${r.nutritionPerServing.glycemicLoad}`,
           icon: <ChefHat className="h-4 w-4 text-[#009E73]" />,
-          action: () => navigate(`/recipes/${r.id}/cook`),
+          action: () => navigate(`/m/recipes/${r.id}/cook`),
         });
       }
     }

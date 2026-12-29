@@ -352,7 +352,7 @@ export const ReceiptReviewPage: React.FC = () => {
             fridge window. Freeze portions you won&apos;t cook within 48 hours.
           </span>
           <Link
-            to="/pantry"
+            to="/m/pantry"
             className="rounded-md bg-[#0072B2] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005485]"
           >
             Open Pantry

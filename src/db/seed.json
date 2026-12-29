@@ -115,10 +115,10 @@
       "isPanoramicStitch": false,
       "isEstimatedCheckout": false,
       "documentOrderStatus": "final_settled",
-      "subtotalCents": 1797,
+      "subtotalCents": 2196,
       "taxCents": 50,
-      "totalCents": 1847,
-      "computedTotalCents": 1797,
+      "totalCents": 2246,
+      "computedTotalCents": 2196,
       "checksumDriftCents": 50,
       "checksumPassed": false,
       "status": "needs_review",
@@ -244,6 +244,47 @@
           "proteinSpreadPer100g": 0,
           "candidates": [],
           "userResolution": "excluded",
+          "saveToPersonalMemory": false
+        },
+        {
+          "id": "01940f00-0003-7000-8000-000000000004",
+          "receiptId": "01940f00-0002-7000-8000-000000000001",
+          "lineIndex": 3,
+          "rawText": "YOGURT 4PK 150G 3.99 F",
+          "boundingBox": {
+            "pageIndex": 0,
+            "x": 0.08,
+            "y": 0.44,
+            "width": 0.84,
+            "height": 0.05
+          },
+          "classification": "edible_food",
+          "multiPackCount": 4,
+          "quantity": 4,
+          "unit": "cup",
+          "measuredWeightValue": 600,
+          "measuredWeightUnit": "g",
+          "unitPriceCents": 399,
+          "lineTotalCents": 399,
+          "ocrConfidence": 0.95,
+          "needsReview": false,
+          "reviewStatus": "auto_approved",
+          "hitlReasons": [],
+          "macroVarianceFlagged": false,
+          "carbSpreadPer100g": 0,
+          "proteinSpreadPer100g": 0,
+          "selectedCandidate": {
+            "foodId": "yogurt_greek_plain_nonfat",
+            "canonicalName": "Plain Nonfat Greek Yogurt (4 × 150 g = 600 g)",
+            "tier": "tier1_personal_exact",
+            "similarityScore": 0.97,
+            "carbsPer100g": 3.6,
+            "proteinPer100g": 10.3,
+            "allergens": ["milk"],
+            "halalStatus": "halal"
+          },
+          "candidates": [],
+          "userResolution": "accepted",
           "saveToPersonalMemory": false
         }
       ],
@@ -584,6 +625,214 @@
         "version": 1,
         "updatedAt": "2026-12-28T18:00:00Z",
         "idempotencyKey": "01940f00-0005-7000-8000-000000000092"
+      }
+    },
+    {
+      "id": "01940f00-0005-7000-8000-000000000003",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "title": "Garlic Herb Lupin Pasta with Grilled Chicken",
+      "importedFactsOnly": true,
+      "servingsBase": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "ingredients": [
+        {
+          "id": "01940f00-0005-7000-8000-000000000301",
+          "rawLine": "4 oz (112 g) high-protein lupin flour pasta",
+          "foodId": "lupin_pasta_dry",
+          "displayName": "Lupin Flour Pasta (dry)",
+          "quantity": 112,
+          "unit": "g",
+          "weightG": 112,
+          "rawToCookedYieldFactor": 2.1,
+          "isPantryStaple": false
+        },
+        {
+          "id": "01940f00-0005-7000-8000-000000000302",
+          "rawLine": "12 oz (340 g) boneless skinless chicken breast",
+          "foodId": "chicken_breast_raw",
+          "displayName": "Chicken Breast (raw)",
+          "quantity": 340,
+          "unit": "g",
+          "weightG": 340,
+          "rawToCookedYieldFactor": 0.75,
+          "isPantryStaple": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Boil lupin pasta al dente and drain.",
+          "timerSeconds": 300
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Slice grilled chicken and toss with pasta and herbs.",
+          "timerSeconds": 180
+        }
+      ],
+      "giPrepModifiers": ["Cook pasta al dente"],
+      "nutritionPerServing": {
+        "caloriesKcal": 420,
+        "totalCarbsG": 18.0,
+        "availableCarbsG": 6.0,
+        "dietaryFiberG": 12.0,
+        "displayCarbsG": 18.0,
+        "carbBasisUsed": "total_including_fiber",
+        "proteinG": 52.0,
+        "leucineG": 4.1,
+        "proteinPer100Kcal": 12.38,
+        "fatG": 9.0,
+        "saturatedFatG": 1.6,
+        "saturatedFatPctKcal": 3.4,
+        "sodiumMg": 320,
+        "glycemicLoad": 2.4,
+        "glBand": "low",
+        "carbToFiberRatio": 1.5,
+        "confidenceTier": "branded_label",
+        "provenance": [
+          {
+            "sourceTable": "USDA_FDC",
+            "sourceFoodId": "171077",
+            "dataSource": "usda_branded",
+            "confidenceTier": "branded_label",
+            "iso26642GiCovered": false,
+            "giVariabilityDisclaimer": "Individual post-meal glucose responses vary."
+          }
+        ]
+      },
+      "clinicalBadges": {
+        "delayedGlucoseRise": {
+          "active": false,
+          "label": ""
+        },
+        "highSodium": {
+          "active": false,
+          "thresholdMg": 750
+        },
+        "highSaturatedFat": {
+          "active": false
+        },
+        "halalStatus": "halal",
+        "stage1Exclusion": {
+          "blocked": true,
+          "reasons": [
+            "Stage 1 Allergen Gate: Contains lupin flour (declared lupin allergen & 5–10% peanut cross-reactivity risk)."
+          ]
+        }
+      },
+      "fourPillarScore": {
+        "totalScore": 0,
+        "glycemicStability30": 97,
+        "proteinLeucineParity25": 95,
+        "pantryExpiryRescue25": 90,
+        "costPrepFit20": 82
+      },
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0005-7000-8000-000000000093"
+      }
+    },
+    {
+      "id": "01940f00-0005-7000-8000-000000000004",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "title": "Savory 1% Cottage Cheese & Chive Power Bowl",
+      "importedFactsOnly": true,
+      "servingsBase": 1,
+      "prepMinutes": 5,
+      "cookMinutes": 0,
+      "ingredients": [
+        {
+          "id": "01940f00-0005-7000-8000-000000000401",
+          "rawLine": "220 g low-fat 1% cottage cheese",
+          "foodId": "cottage_cheese_lowfat_1pct",
+          "displayName": "Low-Fat 1% Cottage Cheese",
+          "quantity": 220,
+          "unit": "g",
+          "weightG": 220,
+          "rawToCookedYieldFactor": 1.0,
+          "isPantryStaple": false
+        },
+        {
+          "id": "01940f00-0005-7000-8000-000000000402",
+          "rawLine": "70 g baby spinach, chopped",
+          "foodId": "baby_spinach_raw",
+          "displayName": "Baby Spinach, Washed",
+          "quantity": 70,
+          "unit": "g",
+          "weightG": 70,
+          "rawToCookedYieldFactor": 1.0,
+          "isPantryStaple": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Spoon cottage cheese over chopped baby spinach and top with fresh chives and cracked black pepper.",
+          "timerSeconds": null
+        }
+      ],
+      "giPrepModifiers": [],
+      "personalMealAndMedicationNotes": "High-sodium edge-case test: 1% cottage cheese has 406 mg sodium/100 g vs. 36 mg/100 g for Plain Nonfat Greek Yogurt (11x jump).",
+      "nutritionPerServing": {
+        "caloriesKcal": 175,
+        "totalCarbsG": 8.4,
+        "availableCarbsG": 6.8,
+        "dietaryFiberG": 1.6,
+        "displayCarbsG": 8.4,
+        "carbBasisUsed": "total_including_fiber",
+        "proteinG": 29.4,
+        "leucineG": 2.95,
+        "proteinPer100Kcal": 16.8,
+        "fatG": 2.4,
+        "saturatedFatG": 1.4,
+        "saturatedFatPctKcal": 7.2,
+        "sodiumMg": 890,
+        "glycemicLoad": 1.5,
+        "glBand": "low",
+        "carbToFiberRatio": 5.25,
+        "confidenceTier": "lab_reference",
+        "provenance": [
+          {
+            "sourceTable": "USDA_FDC",
+            "sourceFoodId": "173417",
+            "dataSource": "usda_sr_legacy",
+            "confidenceTier": "lab_reference",
+            "iso26642GiCovered": true,
+            "giVariabilityDisclaimer": "Individual post-meal glucose responses vary."
+          }
+        ]
+      },
+      "clinicalBadges": {
+        "delayedGlucoseRise": {
+          "active": false,
+          "label": ""
+        },
+        "highSodium": {
+          "active": true,
+          "thresholdMg": 750
+        },
+        "highSaturatedFat": {
+          "active": false
+        },
+        "halalStatus": "halal",
+        "stage1Exclusion": {
+          "blocked": false,
+          "reasons": []
+        }
+      },
+      "fourPillarScore": {
+        "totalScore": 74,
+        "glycemicStability30": 95,
+        "proteinLeucineParity25": 92,
+        "pantryExpiryRescue25": 80,
+        "costPrepFit20": 90
+      },
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0005-7000-8000-000000000094"
       }
     }
   ],

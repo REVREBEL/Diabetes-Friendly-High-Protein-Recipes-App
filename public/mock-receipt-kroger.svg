@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Mock Kroger #412 Grocery Receipt">
+  <rect width="400" height="600" fill="#FAF8F3" />
+  <rect x="12" y="12" width="376" height="576" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="1.5" rx="4" />
+
+  <!-- Header -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#1F2937">
+    <text x="200" y="54" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="2">KROGER #412</text>
+    <text x="200" y="76" text-anchor="middle" font-size="11" fill="#4B5563">1240 MAIN ST • ANYTOWN, USA</text>
+    <text x="200" y="94" text-anchor="middle" font-size="11" fill="#4B5563">12/28/2026  05:15 PM   TERM 04  TXN 88412</text>
+    <line x1="32" y1="114" x2="368" y2="114" stroke="#9CA3AF" stroke-dasharray="4 4" />
+    <text x="36" y="132" font-size="10" fill="#6B7280">ITEM DESCRIPTION</text>
+    <text x="364" y="132" text-anchor="end" font-size="10" fill="#6B7280">PRICE</text>
+  </g>
+
+  <!-- Line 0: y=0.24..0.29 => 144..174 -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#111827">
+    <text x="36" y="164" font-size="13" font-weight="600">STORE YOG 32OZ</text>
+    <text x="364" y="164" text-anchor="end" font-size="13" font-weight="600">4.99 F</text>
+  </g>
+
+  <!-- Line 1: y=0.31..0.36 => 186..216 -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#111827">
+    <text x="36" y="206" font-size="12.5" font-weight="600">BNLS SKNLS CHKN BRST 1.50 LB</text>
+    <text x="364" y="206" text-anchor="end" font-size="12.5" font-weight="600">7.49 F</text>
+  </g>
+
+  <!-- Line 2: y=0.38..0.43 => 228..258 -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#374151">
+    <text x="36" y="248" font-size="13">PAPER TOWELS 2PK</text>
+    <text x="364" y="248" text-anchor="end" font-size="13">5.49 T</text>
+  </g>
+
+  <!-- Totals -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#1F2937">
+    <line x1="32" y1="286" x2="368" y2="286" stroke="#9CA3AF" stroke-dasharray="4 4" />
+    <text x="36" y="314" font-size="13">SUBTOTAL</text>
+    <text x="364" y="314" text-anchor="end" font-size="13">17.97</text>
+
+    <text x="36" y="338" font-size="13">SALES TAX (T)</text>
+    <text x="364" y="338" text-anchor="end" font-size="13">0.50</text>
+
+    <line x1="32" y1="356" x2="368" y2="356" stroke="#1F2937" stroke-width="1.5" />
+    <text x="36" y="384" font-size="16" font-weight="700">TOTAL</text>
+    <text x="364" y="384" text-anchor="end" font-size="16" font-weight="700">$18.47</text>
+
+    <text x="36" y="416" font-size="11" fill="#4B5563">VISA **** 4242   AUTH 094821</text>
+    <text x="36" y="434" font-size="11" fill="#4B5563">STATUS: FINAL SETTLED</text>
+
+    <!-- Barcode decoration -->
+    <g fill="#1F2937" opacity="0.85">
+      <rect x="86" y="476" width="3" height="44" />
+      <rect x="92" y="476" width="1" height="44" />
+      <rect x="96" y="476" width="4" height="44" />
+      <rect x="104" y="476" width="2" height="44" />
+      <rect x="110" y="476" width="1" height="44" />
+      <rect x="115" y="476" width="5" height="44" />
+      <rect x="124" y="476" width="2" height="44" />
+      <rect x="130" y="476" width="3" height="44" />
+      <rect x="137" y="476" width="1" height="44" />
+      <rect x="142" y="476" width="4" height="44" />
+      <rect x="150" y="476" width="2" height="44" />
+      <rect x="156" y="476" width="3" height="44" />
+      <rect x="164" y="476" width="1" height="44" />
+      <rect x="169" y="476" width="5" height="44" />
+      <rect x="178" y="476" width="2" height="44" />
+      <rect x="184" y="476" width="3" height="44" />
+      <rect x="192" y="476" width="1" height="44" />
+      <rect x="197" y="476" width="4" height="44" />
+      <rect x="206" y="476" width="2" height="44" />
+      <rect x="212" y="476" width="3" height="44" />
+      <rect x="220" y="476" width="1" height="44" />
+      <rect x="225" y="476" width="5" height="44" />
+      <rect x="234" y="476" width="2" height="44" />
+      <rect x="240" y="476" width="3" height="44" />
+      <rect x="248" y="476" width="1" height="44" />
+      <rect x="253" y="476" width="4" height="44" />
+      <rect x="262" y="476" width="2" height="44" />
+      <rect x="268" y="476" width="3" height="44" />
+      <rect x="276" y="476" width="1" height="44" />
+      <rect x="281" y="476" width="5" height="44" />
+      <rect x="290" y="476" width="2" height="44" />
+      <rect x="296" y="476" width="4" height="44" />
+      <rect x="304" y="476" width="2" height="44" />
+      <rect x="310" y="476" width="3" height="44" />
+    </g>
+    <text x="200" y="542" text-anchor="middle" font-size="11" fill="#4B5563">THANK YOU FOR SHOPPING KROGER</text>
+  </g>
+</svg>

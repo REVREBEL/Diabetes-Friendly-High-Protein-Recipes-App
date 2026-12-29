@@ -1,45 +1,133 @@
 {
-  "userClinicalProfile": {
-    "id": "01940f00-0001-7000-8000-000000000001",
-    "householdId": "01940f00-0000-7000-8000-000000000001",
-    "displayName": "Mom (T2D High-Protein)",
-    "diabetesType": "t2d",
-    "carbBasisPreference": "total_including_fiber",
-    "proteinTargetGPerMeal": 30,
-    "fiberFloorGPerMeal": 5,
-    "glp1Mode": false,
-    "ckdNonDialysis": false,
-    "sglt2Inhibitor": false,
-    "halalStrict": false,
-    "allergens": [
-      "peanut",
-      "lupin"
-    ],
-    "updatedAt": "2026-12-28T18:00:00Z"
-  },
+  "activeProfileId": "01940f00-0001-7000-8000-000000000001",
+  "clinicalProfiles": [
+    {
+      "id": "01940f00-0001-7000-8000-000000000001",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "displayName": "Mom (T2D High-Protein)",
+      "role": "cook",
+      "diabetesType": "type_2",
+      "ageBand": "50_plus",
+      "carbBasis": "total_including_fiber",
+      "targets": {
+        "proteinMinGPerMeal": 30,
+        "leucineMinGPerMeal": 3.0,
+        "glycemicLoadMaxPerMeal": 10,
+        "fiberMinGPerMeal": 5,
+        "carbToFiberMaxRatio": 10,
+        "sodiumMaxMgPerMeal": 750,
+        "saturatedFatMaxPctKcal": 10
+      },
+      "allergens": ["peanuts", "lupin"],
+      "halalStrictness": "off",
+      "comorbidities": {
+        "nonDialysisCkdG3ToG5": false,
+        "sglt2Inhibitor": false,
+        "pregnancyHighMercuryExclusion": false,
+        "glp1Mode": false,
+        "pediatricOrAdolescent": false,
+        "disorderedEatingFlag": false
+      },
+      "foodSequencingTipsEnabled": true,
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0001-7000-8000-000000000091"
+      }
+    },
+    {
+      "id": "01940f00-0001-7000-8000-000000000002",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "displayName": "Caregiver / Planner",
+      "role": "caregiver_planner",
+      "diabetesType": "prediabetes",
+      "ageBand": "under_50",
+      "carbBasis": "total_including_fiber",
+      "targets": {
+        "proteinMinGPerMeal": 30,
+        "leucineMinGPerMeal": 2.5,
+        "glycemicLoadMaxPerMeal": 10,
+        "fiberMinGPerMeal": 5,
+        "carbToFiberMaxRatio": 10,
+        "sodiumMaxMgPerMeal": 750,
+        "saturatedFatMaxPctKcal": 10
+      },
+      "allergens": [],
+      "halalStrictness": "off",
+      "comorbidities": {
+        "nonDialysisCkdG3ToG5": false,
+        "sglt2Inhibitor": false,
+        "pregnancyHighMercuryExclusion": false,
+        "glp1Mode": false,
+        "pediatricOrAdolescent": false,
+        "disorderedEatingFlag": false
+      },
+      "foodSequencingTipsEnabled": true,
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0001-7000-8000-000000000092"
+      }
+    }
+  ],
+  "coreSubstitutions": [
+    {
+      "id": "01940f00-0007-7000-8000-000000000001",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "sourceIngredientPattern": "sugar",
+      "sourceFoodId": "granulated_white_sugar",
+      "targetFoodId": "allulose_granulated",
+      "targetDisplayName": "Allulose (Zero-GI Sweetener)",
+      "conversionRatio": 1.0,
+      "enabled": true,
+      "autoApplyOnImportAndPlan": true,
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0007-7000-8000-000000000091"
+      }
+    },
+    {
+      "id": "01940f00-0007-7000-8000-000000000002",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "sourceIngredientPattern": "white rice",
+      "sourceFoodId": "white_rice_long_grain",
+      "targetFoodId": "cauliflower_riced_fresh",
+      "targetDisplayName": "Riced Cauliflower",
+      "conversionRatio": 1.0,
+      "enabled": true,
+      "autoApplyOnImportAndPlan": true,
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0007-7000-8000-000000000092"
+      }
+    }
+  ],
   "receipts": [
     {
       "id": "01940f00-0002-7000-8000-000000000001",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "state": "NEEDS_USER_REVIEW",
-      "merchantRawName": "KROGER #412",
+      "storeChain": "KROGER #412",
       "canonicalChainId": "kroger",
-      "documentOrderStatus": "final_settled",
       "purchasedAt": "2026-12-28T17:15:00Z",
-      "imageUri": "/mock-receipt-kroger.png",
-      "printedTotal": 18.47,
-      "computedTotal": 17.97,
-      "checksumDelta": 0.5,
+      "imageUrls": ["/mock-receipt-kroger.svg"],
+      "isPanoramicStitch": false,
+      "isEstimatedCheckout": false,
+      "documentOrderStatus": "final_settled",
+      "subtotalCents": 1797,
+      "taxCents": 50,
+      "totalCents": 1847,
+      "computedTotalCents": 1797,
+      "checksumDriftCents": 50,
       "checksumPassed": false,
-      "version": 1,
-      "clientIdempotencyKey": "01940f00-0002-7000-8000-000000000099",
-      "updatedAt": "2026-12-28T17:20:00Z",
-      "lineItems": [
+      "status": "needs_review",
+      "state": "NEEDS_USER_REVIEW",
+      "lines": [
         {
           "id": "01940f00-0003-7000-8000-000000000001",
           "receiptId": "01940f00-0002-7000-8000-000000000001",
           "lineIndex": 0,
-          "classification": "edible_food",
           "rawText": "STORE YOG 32OZ 4.99 F",
           "boundingBox": {
             "pageIndex": 0,
@@ -48,37 +136,49 @@
             "width": 0.84,
             "height": 0.05
           },
-          "quantityCount": 1,
+          "classification": "edible_food",
+          "upcCode": "001111050602",
+          "quantity": 1,
+          "unit": "tub",
           "measuredWeightValue": 907,
           "measuredWeightUnit": "g",
-          "netLinePrice": 4.99,
-          "canonicalIngredientId": null,
-          "displayName": "Ambiguous Yogurt (32 oz)",
+          "unitPriceCents": 499,
+          "lineTotalCents": 499,
           "ocrConfidence": 0.96,
+          "needsReview": true,
+          "reviewStatus": "needs_review",
+          "hitlReasons": ["macro_variance"],
           "macroVarianceFlagged": true,
           "carbSpreadPer100g": 15.4,
           "proteinSpreadPer100g": 6.8,
-          "candidateOptions": [
+          "candidates": [
             {
-              "canonicalIngredientId": "yogurt_greek_plain_nonfat",
-              "displayName": "Plain Nonfat Greek Yogurt",
+              "foodId": "yogurt_greek_plain_nonfat",
+              "canonicalName": "Plain Nonfat Greek Yogurt",
+              "tier": "tier3_global_exact",
+              "similarityScore": 0.91,
+              "carbsPer100g": 3.6,
               "proteinPer100g": 10.3,
-              "carbsPer100g": 3.6
+              "allergens": ["milk"],
+              "halalStatus": "halal"
             },
             {
-              "canonicalIngredientId": "yogurt_fruit_lowfat_regular",
-              "displayName": "Low-Fat Fruit Regular Yogurt",
+              "foodId": "yogurt_fruit_lowfat_regular",
+              "canonicalName": "Low-Fat Fruit Regular Yogurt",
+              "tier": "tier4_global_fuzzy_vector",
+              "similarityScore": 0.86,
+              "carbsPer100g": 19.0,
               "proteinPer100g": 4.3,
-              "carbsPer100g": 19.0
+              "allergens": ["milk"],
+              "halalStatus": "halal"
             }
           ],
-          "reviewStatus": "needs_review"
+          "saveToPersonalMemory": true
         },
         {
           "id": "01940f00-0003-7000-8000-000000000002",
           "receiptId": "01940f00-0002-7000-8000-000000000001",
           "lineIndex": 1,
-          "classification": "edible_food",
           "rawText": "BNLS SKNLS CHKN BRST 1.50 LB 7.49 F",
           "boundingBox": {
             "pageIndex": 0,
@@ -87,24 +187,38 @@
             "width": 0.84,
             "height": 0.05
           },
-          "quantityCount": 1,
+          "classification": "edible_food",
+          "quantity": 1,
+          "unit": "tray",
           "measuredWeightValue": 680,
           "measuredWeightUnit": "g",
-          "netLinePrice": 7.49,
-          "canonicalIngredientId": "chicken_breast_raw",
-          "displayName": "Chicken Breast, Boneless Skinless (Raw)",
+          "unitPriceCents": 749,
+          "lineTotalCents": 749,
           "ocrConfidence": 0.94,
+          "needsReview": false,
+          "reviewStatus": "auto_approved",
+          "hitlReasons": [],
           "macroVarianceFlagged": false,
           "carbSpreadPer100g": 0,
           "proteinSpreadPer100g": 0,
-          "candidateOptions": [],
-          "reviewStatus": "auto_approved"
+          "selectedCandidate": {
+            "foodId": "chicken_breast_raw",
+            "canonicalName": "Chicken Breast, Boneless Skinless (Raw)",
+            "tier": "tier1_personal_exact",
+            "similarityScore": 0.99,
+            "carbsPer100g": 0,
+            "proteinPer100g": 22.5,
+            "allergens": [],
+            "halalStatus": "halal"
+          },
+          "candidates": [],
+          "userResolution": "accepted",
+          "saveToPersonalMemory": false
         },
         {
           "id": "01940f00-0003-7000-8000-000000000003",
           "receiptId": "01940f00-0002-7000-8000-000000000001",
           "lineIndex": 2,
-          "classification": "non_food_merchandise",
           "rawText": "PAPER TOWELS 2PK 5.49 T",
           "boundingBox": {
             "pageIndex": 0,
@@ -113,49 +227,114 @@
             "width": 0.84,
             "height": 0.05
           },
-          "quantityCount": 1,
+          "classification": "non_food_merchandise",
+          "multiPackCount": 2,
+          "quantity": 1,
+          "unit": "pack",
           "measuredWeightValue": null,
           "measuredWeightUnit": null,
-          "netLinePrice": 5.49,
-          "canonicalIngredientId": null,
-          "displayName": "Paper Towels (Excluded Non-Food)",
+          "unitPriceCents": 549,
+          "lineTotalCents": 549,
           "ocrConfidence": 0.98,
+          "needsReview": false,
+          "reviewStatus": "excluded",
+          "hitlReasons": [],
           "macroVarianceFlagged": false,
           "carbSpreadPer100g": 0,
           "proteinSpreadPer100g": 0,
-          "candidateOptions": [],
-          "reviewStatus": "excluded"
+          "candidates": [],
+          "userResolution": "excluded",
+          "saveToPersonalMemory": false
         }
-      ]
+      ],
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T17:20:00Z",
+        "idempotencyKey": "01940f00-0002-7000-8000-000000000099"
+      }
     }
   ],
-  "matchingMemory": [],
+  "matchingMemory": [
+    {
+      "id": "01940f00-0008-7000-8000-000000000001",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "storeChain": "KROGER #412",
+      "canonicalChainId": "kroger",
+      "rawStoreString": "BNLS SKNLS CHKN BRST",
+      "mappedFoodId": "chicken_breast_raw",
+      "nutritionFoodId": "171077",
+      "mappedCanonicalName": "Chicken Breast, Boneless Skinless (Raw)",
+      "lastUnitPriceCents": 749,
+      "createdAt": "2026-12-20T15:00:00Z",
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T17:20:00Z",
+        "idempotencyKey": "01940f00-0008-7000-8000-000000000091"
+      }
+    }
+  ],
+  "storePriceHistory": [
+    {
+      "id": "01940f00-0009-7000-8000-000000000001",
+      "storeChain": "kroger",
+      "foodId": "chicken_breast_raw",
+      "unitPriceCents": 749,
+      "unit": "1.5 lb tray",
+      "observedAt": "2026-12-28T17:15:00Z",
+      "receiptId": "01940f00-0002-7000-8000-000000000001"
+    },
+    {
+      "id": "01940f00-0009-7000-8000-000000000002",
+      "storeChain": "kroger",
+      "foodId": "yogurt_greek_plain_nonfat",
+      "unitPriceCents": 499,
+      "unit": "32 oz tub",
+      "observedAt": "2026-12-28T17:15:00Z",
+      "receiptId": "01940f00-0002-7000-8000-000000000001"
+    }
+  ],
   "pantryItems": [
     {
       "id": "01940f00-0004-7000-8000-000000000001",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "canonicalIngredientId": "chicken_breast_raw",
+      "foodId": "chicken_breast_raw",
       "displayName": "Chicken Breast, Raw",
-      "storageZone": "fridge",
-      "quantityG": 680,
+      "quantity": 680,
+      "unit": "g",
+      "storageLocation": "fridge",
       "purchasedAt": "2026-12-28T17:15:00Z",
-      "estimatedExpiresOn": "2026-12-30",
-      "firstHourFreezePrompt": true,
+      "foodKeeperExpiresAt": "2026-12-30",
+      "urgency": "urgent_72h",
+      "isLeftover": false,
+      "firstHourFreezeRecommended": true,
       "sourceReceiptId": "01940f00-0002-7000-8000-000000000001",
-      "updatedAt": "2026-12-28T17:25:00Z"
+      "addedAt": "2026-12-28T17:25:00Z",
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T17:25:00Z",
+        "idempotencyKey": "01940f00-0004-7000-8000-000000000091"
+      }
     },
     {
       "id": "01940f00-0004-7000-8000-000000000002",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "canonicalIngredientId": "baby_spinach_raw",
+      "foodId": "baby_spinach_raw",
       "displayName": "Baby Spinach, Washed",
-      "storageZone": "fridge",
-      "quantityG": 142,
+      "quantity": 142,
+      "unit": "g",
+      "storageLocation": "fridge",
       "purchasedAt": "2026-12-26T14:00:00Z",
-      "estimatedExpiresOn": "2026-12-29",
-      "firstHourFreezePrompt": false,
+      "foodKeeperExpiresAt": "2026-12-29",
+      "urgency": "urgent_72h",
+      "isLeftover": false,
+      "firstHourFreezeRecommended": false,
       "sourceReceiptId": null,
-      "updatedAt": "2026-12-26T14:00:00Z"
+      "addedAt": "2026-12-26T14:00:00Z",
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-26T14:00:00Z",
+        "idempotencyKey": "01940f00-0004-7000-8000-000000000092"
+      }
     }
   ],
   "pantryDeltas": [],
@@ -164,28 +343,43 @@
       "id": "01940f00-0005-7000-8000-000000000001",
       "householdId": "01940f00-0000-7000-8000-000000000001",
       "title": "Lemon Herb Chicken & Edamame Spaghetti",
-      "servings": 2,
+      "importedFactsOnly": true,
+      "servingsBase": 2,
       "prepMinutes": 10,
       "cookMinutes": 18,
-      "importedFactsOnly": true,
       "ingredients": [
         {
-          "canonicalIngredientId": "chicken_breast_raw",
-          "name": "Chicken Breast (raw)",
+          "id": "01940f00-0005-7000-8000-000000000101",
+          "rawLine": "12 oz (340 g) boneless skinless chicken breast",
+          "foodId": "chicken_breast_raw",
+          "displayName": "Chicken Breast (raw)",
+          "quantity": 340,
+          "unit": "g",
           "weightG": 340,
-          "display": "12 oz (340 g)"
+          "rawToCookedYieldFactor": 0.75,
+          "isPantryStaple": false
         },
         {
-          "canonicalIngredientId": "edamame_spaghetti_dry",
-          "name": "Organic Edamame Spaghetti (dry)",
+          "id": "01940f00-0005-7000-8000-000000000102",
+          "rawLine": "4 oz (112 g) organic edamame spaghetti, dry",
+          "foodId": "edamame_spaghetti_dry",
+          "displayName": "Organic Edamame Spaghetti (dry)",
+          "quantity": 112,
+          "unit": "g",
           "weightG": 112,
-          "display": "4 oz (112 g)"
+          "rawToCookedYieldFactor": 2.2,
+          "isPantryStaple": false
         },
         {
-          "canonicalIngredientId": "broccoli_florets",
-          "name": "Broccoli Florets",
+          "id": "01940f00-0005-7000-8000-000000000103",
+          "rawLine": "2 cups (200 g) broccoli florets",
+          "foodId": "broccoli_florets",
+          "displayName": "Broccoli Florets",
+          "quantity": 200,
+          "unit": "g",
           "weightG": 200,
-          "display": "2 cups (200 g)"
+          "rawToCookedYieldFactor": 0.9,
+          "isPantryStaple": false
         }
       ],
       "steps": [
@@ -196,7 +390,7 @@
         },
         {
           "stepNumber": 2,
-          "instruction": "Sear diced chicken breast in olive oil until internal temperature reaches 165\u00b0F.",
+          "instruction": "Sear diced chicken breast in olive oil until internal temperature reaches 165°F.",
           "timerSeconds": 420
         },
         {
@@ -205,60 +399,111 @@
           "timerSeconds": 180
         }
       ],
+      "giPrepModifiers": ["Cook edamame pasta al dente to preserve lower glycemic response"],
+      "foodSequencingTip": "Enjoy broccoli florets and chicken first, followed by the edamame pasta.",
+      "personalMealAndMedicationNotes": "Mom liked extra lemon zest; 15-min walk after dinner.",
       "nutritionPerServing": {
-        "kcal": 465,
-        "proteinG": 57.0,
-        "totalCarbohydrateG": 24.0,
+        "caloriesKcal": 465,
+        "totalCarbsG": 24.0,
+        "availableCarbsG": 9.0,
         "dietaryFiberG": 15.0,
-        "availableCarbohydrateG": 9.0,
+        "displayCarbsG": 24.0,
+        "carbBasisUsed": "total_including_fiber",
+        "proteinG": 57.0,
+        "leucineG": 4.45,
+        "proteinPer100Kcal": 12.26,
+        "fatG": 12.0,
+        "saturatedFatG": 2.1,
+        "saturatedFatPctKcal": 4.1,
         "sodiumMg": 410,
-        "leucineMg": 4450,
-        "sourceCarbBasis": "total_including_fiber",
-        "dataSource": "usda_sr_legacy",
-        "confidenceTier": "lab_reference"
-      },
-      "glycemicProfile": {
-        "mealGL": 3.2,
+        "glycemicLoad": 3.2,
         "glBand": "low",
         "carbToFiberRatio": 1.6,
-        "delayedRiseInfoBadge": false
+        "confidenceTier": "lab_reference",
+        "provenance": [
+          {
+            "sourceTable": "USDA_FDC",
+            "sourceFoodId": "171077",
+            "dataSource": "usda_sr_legacy",
+            "confidenceTier": "lab_reference",
+            "iso26642GiCovered": true,
+            "giVariabilityDisclaimer": "Individual post-meal glucose responses vary."
+          }
+        ]
+      },
+      "clinicalBadges": {
+        "delayedGlucoseRise": {
+          "active": true,
+          "trigger": "high_protein_carb",
+          "label": "Higher protein + carb meal (info)"
+        },
+        "highSodium": {
+          "active": false,
+          "thresholdMg": 750
+        },
+        "highSaturatedFat": {
+          "active": false
+        },
+        "halalStatus": "halal",
+        "stage1Exclusion": {
+          "blocked": false,
+          "reasons": []
+        }
       },
       "fourPillarScore": {
-        "total": 94,
-        "glycemic": 98,
-        "protein": 96,
-        "expiry": 95,
-        "cost": 85
+        "totalScore": 94,
+        "glycemicStability30": 98,
+        "proteinLeucineParity25": 96,
+        "pantryExpiryRescue25": 95,
+        "costPrepFit20": 85
       },
-      "personalNotes": "Mom liked extra lemon zest; 15-min walk after dinner.",
-      "updatedAt": "2026-12-28T18:00:00Z"
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0005-7000-8000-000000000091"
+      }
     },
     {
       "id": "01940f00-0005-7000-8000-000000000002",
       "householdId": "01940f00-0000-7000-8000-000000000001",
       "title": "Warm Spinach & Garlic Chicken Skillet",
-      "servings": 2,
+      "importedFactsOnly": true,
+      "servingsBase": 2,
       "prepMinutes": 8,
       "cookMinutes": 14,
-      "importedFactsOnly": true,
       "ingredients": [
         {
-          "canonicalIngredientId": "chicken_breast_raw",
-          "name": "Chicken Breast (raw)",
+          "id": "01940f00-0005-7000-8000-000000000201",
+          "rawLine": "12 oz (340 g) boneless skinless chicken breast",
+          "foodId": "chicken_breast_raw",
+          "displayName": "Chicken Breast (raw)",
+          "quantity": 340,
+          "unit": "g",
           "weightG": 340,
-          "display": "12 oz (340 g)"
+          "rawToCookedYieldFactor": 0.75,
+          "isPantryStaple": false
         },
         {
-          "canonicalIngredientId": "baby_spinach_raw",
-          "name": "Baby Spinach, Washed",
+          "id": "01940f00-0005-7000-8000-000000000202",
+          "rawLine": "5 oz bag (142 g) washed baby spinach",
+          "foodId": "baby_spinach_raw",
+          "displayName": "Baby Spinach, Washed",
+          "quantity": 142,
+          "unit": "g",
           "weightG": 142,
-          "display": "5 oz bag (142 g)"
+          "rawToCookedYieldFactor": 0.7,
+          "isPantryStaple": false
         },
         {
-          "canonicalIngredientId": "olive_oil_extra_virgin",
-          "name": "Extra Virgin Olive Oil",
+          "id": "01940f00-0005-7000-8000-000000000203",
+          "rawLine": "1 tbsp (14 g) extra virgin olive oil",
+          "foodId": "olive_oil_extra_virgin",
+          "displayName": "Extra Virgin Olive Oil",
+          "quantity": 14,
+          "unit": "g",
           "weightG": 14,
-          "display": "1 tbsp (14 g)"
+          "rawToCookedYieldFactor": 1.0,
+          "isPantryStaple": true
         }
       ],
       "steps": [
@@ -269,7 +514,7 @@
         },
         {
           "stepNumber": 2,
-          "instruction": "Saute chicken in olive oil over medium heat until cooked through (165\u00b0F).",
+          "instruction": "Saute chicken in olive oil over medium heat until cooked through (165°F).",
           "timerSeconds": 480
         },
         {
@@ -278,59 +523,172 @@
           "timerSeconds": 120
         }
       ],
+      "giPrepModifiers": [],
+      "foodSequencingTip": "Pair with a side of non-starchy vegetables or fiber-rich greens.",
+      "personalMealAndMedicationNotes": "Great way to rescue spinach and chicken before expiry.",
       "nutritionPerServing": {
-        "kcal": 295,
-        "proteinG": 41.0,
-        "totalCarbohydrateG": 4.2,
+        "caloriesKcal": 295,
+        "totalCarbsG": 4.2,
+        "availableCarbsG": 1.8,
         "dietaryFiberG": 2.4,
-        "availableCarbohydrateG": 1.8,
+        "displayCarbsG": 4.2,
+        "carbBasisUsed": "total_including_fiber",
+        "proteinG": 41.0,
+        "leucineG": 3.21,
+        "proteinPer100Kcal": 13.9,
+        "fatG": 12.5,
+        "saturatedFatG": 2.2,
+        "saturatedFatPctKcal": 6.7,
         "sodiumMg": 280,
-        "leucineMg": 3210,
-        "sourceCarbBasis": "total_including_fiber",
-        "dataSource": "usda_sr_legacy",
-        "confidenceTier": "lab_reference"
-      },
-      "glycemicProfile": {
-        "mealGL": 0.4,
+        "glycemicLoad": 0.4,
         "glBand": "low",
         "carbToFiberRatio": 1.75,
-        "delayedRiseInfoBadge": false
+        "confidenceTier": "lab_reference",
+        "provenance": [
+          {
+            "sourceTable": "USDA_FDC",
+            "sourceFoodId": "171077",
+            "dataSource": "usda_sr_legacy",
+            "confidenceTier": "lab_reference",
+            "iso26642GiCovered": true,
+            "giVariabilityDisclaimer": "Individual post-meal glucose responses vary."
+          }
+        ]
+      },
+      "clinicalBadges": {
+        "delayedGlucoseRise": {
+          "active": false,
+          "label": ""
+        },
+        "highSodium": {
+          "active": false,
+          "thresholdMg": 750
+        },
+        "highSaturatedFat": {
+          "active": false
+        },
+        "halalStatus": "halal",
+        "stage1Exclusion": {
+          "blocked": false,
+          "reasons": []
+        }
       },
       "fourPillarScore": {
-        "total": 96,
-        "glycemic": 99,
-        "protein": 95,
-        "expiry": 99,
-        "cost": 89
+        "totalScore": 96,
+        "glycemicStability30": 99,
+        "proteinLeucineParity25": 95,
+        "pantryExpiryRescue25": 99,
+        "costPrepFit20": 89
       },
-      "personalNotes": "Great way to rescue spinach and chicken before expiry.",
-      "updatedAt": "2026-12-28T18:00:00Z"
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0005-7000-8000-000000000092"
+      }
     }
   ],
-  "shoppingListItems": [
+  "shoppingItems": [
     {
       "id": "01940f00-0006-7000-8000-000000000001",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "canonicalIngredientId": "broccoli_florets",
+      "foodId": "broccoli_florets",
       "displayName": "Broccoli Florets",
-      "aisleCategory": "Produce",
-      "packLabel": "1 x 12 oz bag",
+      "aisle": "Produce",
+      "recipeNames": ["Lemon Herb Chicken & Edamame Spaghetti"],
+      "requiredRawQty": 200,
+      "requiredUnit": "g",
       "targetWeightG": 340,
+      "retailPackLabel": "1 x 12 oz bag",
+      "wasteToleranceScaleDownAvailable": false,
+      "estimatedPriceCents": 299,
       "checked": false,
-      "clientIdempotencyKey": "01940f00-0006-7000-8000-000000000099",
-      "updatedAt": "2026-12-28T18:00:00Z"
+      "source": "meal_plan",
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0006-7000-8000-000000000099"
+      }
     },
     {
       "id": "01940f00-0006-7000-8000-000000000002",
       "householdId": "01940f00-0000-7000-8000-000000000001",
-      "canonicalIngredientId": "edamame_spaghetti_dry",
+      "foodId": "edamame_spaghetti_dry",
       "displayName": "Organic Edamame Spaghetti",
-      "aisleCategory": "Pasta & Grains",
-      "packLabel": "1 x 8 oz box",
+      "aisle": "Pasta & Grains",
+      "recipeNames": ["Lemon Herb Chicken & Edamame Spaghetti"],
+      "requiredRawQty": 112,
+      "requiredUnit": "g",
       "targetWeightG": 227,
+      "retailPackLabel": "1 x 8 oz box",
+      "wasteToleranceScaleDownAvailable": false,
+      "estimatedPriceCents": 449,
       "checked": false,
-      "clientIdempotencyKey": "01940f00-0006-7000-8000-000000000100",
-      "updatedAt": "2026-12-28T18:00:00Z"
+      "source": "meal_plan",
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0006-7000-8000-000000000100"
+      }
     }
-  ]
+  ],
+  "batchMealPlans": [
+    {
+      "id": "01940f00-0010-7000-8000-000000000001",
+      "householdId": "01940f00-0000-7000-8000-000000000001",
+      "profileId": "01940f00-0001-7000-8000-000000000001",
+      "days": 3,
+      "slots": [
+        {
+          "dayIndex": 0,
+          "mealSlot": "dinner",
+          "recipeId": "01940f00-0005-7000-8000-000000000002",
+          "servingMultiplier": 1
+        },
+        {
+          "dayIndex": 1,
+          "mealSlot": "dinner",
+          "recipeId": "01940f00-0005-7000-8000-000000000001",
+          "servingMultiplier": 1
+        }
+      ],
+      "sharedIngredientOverlapScore": 0.82,
+      "uniqueShoppingSkuCount": 2,
+      "consolidatedShoppingList": [],
+      "pantryStaplesToVerify": [
+        {
+          "id": "01940f00-0005-7000-8000-000000000203",
+          "rawLine": "1 tbsp (14 g) extra virgin olive oil",
+          "foodId": "olive_oil_extra_virgin",
+          "displayName": "Extra Virgin Olive Oil",
+          "quantity": 14,
+          "unit": "g",
+          "weightG": 14,
+          "rawToCookedYieldFactor": 1.0,
+          "isPantryStaple": true
+        }
+      ],
+      "cutConsolidationSuggestions": [
+        {
+          "id": "01940f00-0011-7000-8000-000000000001",
+          "fromFoodId": "chicken_thigh_boneless_raw",
+          "toFoodId": "chicken_breast_raw",
+          "description": "Use your existing 1.5 lb Kroger chicken breast tray across both dinners to eliminate a second poultry pack.",
+          "wasteSavedGrams": 225
+        }
+      ],
+      "syncMeta": {
+        "version": 1,
+        "updatedAt": "2026-12-28T18:00:00Z",
+        "idempotencyKey": "01940f00-0010-7000-8000-000000000091"
+      }
+    }
+  ],
+  "nutritionCostAnalytics": {
+    "periodDays": 30,
+    "totalSpendCents": 14850,
+    "totalProteinGrams": 1980,
+    "centsPerGramOfProtein": 7.5,
+    "averageMealGlycemicLoad": 3.8,
+    "pantryWasteAvoidedCount": 6
+  }
 }

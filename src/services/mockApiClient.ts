@@ -9,6 +9,8 @@ import type {
   ConsolidatedShoppingItem,
   CoreSubstitutionRule,
   FridgeScanProposal,
+  ManualRecipeInput,
+  PantryDraftRequest,
   NutritionCostAnalytics,
   PantryDeltaEvent,
   PantryItem,
@@ -526,6 +528,8 @@ export const mockApiClient: ApiClient = {
       ...JSON.parse(JSON.stringify(base)),
       id: makeId('rcp'),
       householdId,
+      origin: 'url_import',
+      tags: ['imported', 'low-gl'],
       sourceUrl: url,
       title: `Imported Recipe (${new URL(url).hostname})`,
       importedFactsOnly: true,
@@ -538,6 +542,80 @@ export const mockApiClient: ApiClient = {
     db.recipes.unshift(imported);
     saveDb(db);
     return imported;
+  },
+
+  async createManualRecipe(input: ManualRecipeInput): Promise<Recipe> {
+    const db = loadDb();
+    const template = db.recipes[0];
+    const now = new Date().toISOString();
+    const created: Recipe = {
+      ...JSON.parse(JSON.stringify(template)),
+      id: makeId('rcp'),
+      householdId: input.householdId,
+      title: input.title.trim(),
+      origin: 'user_manual',
+      tags: input.tags?.length ? input.tags : ['family-recipe', 'high-protein'],
+      sourceUrl: undefined,
+      importedFactsOnly: true,
+      servingsBase: input.servingsBase,
+      prepMinutes: input.prepMinutes,
+      cookMinutes: input.cookMinutes,
+      ingredients: input.ingredients.map((ing) => ({
+        id: makeId('ing'),
+        rawLine: ing.rawLine,
+        foodId: ing.displayName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+        displayName: ing.displayName,
+        quantity: ing.quantity,
+        unit: ing.unit,
+        weightG: ing.unit === 'g' ? ing.quantity : undefined,
+        rawToCookedYieldFactor: 1.0,
+        isPantryStaple: Boolean(ing.isPantryStaple),
+      })),
+      steps: input.steps,
+      personalMealAndMedicationNotes: input.personalMealAndMedicationNotes ?? '',
+      syncMeta: {
+        version: 1,
+        updatedAt: now,
+        idempotencyKey: makeId('idem'),
+      },
+    };
+    db.recipes.unshift(created);
+    saveDb(db);
+    return created;
+  },
+
+  async draftRecipeFromPantry(request: PantryDraftRequest): Promise<Recipe> {
+    const db = loadDb();
+    const template = db.recipes.find((r) => !r.clinicalBadges.stage1Exclusion.blocked) ?? db.recipes[0];
+    const selectedItems = db.pantryItems.filter((p) => request.pantryItemIds.includes(p.id));
+    const names = selectedItems.map((p) => p.displayName.split(',')[0]);
+    const titleBase =
+      names.length > 0
+        ? `Pantry Rescue: ${names.slice(0, 2).join(' & ')}${request.cuisinePreference ? ` (${request.cuisinePreference})` : ''}`
+        : 'Pantry Rescue High-Protein Skillet';
+
+    const now = new Date().toISOString();
+    const drafted: Recipe = {
+      ...JSON.parse(JSON.stringify(template)),
+      id: makeId('rcp-ai'),
+      householdId: request.householdId,
+      title: titleBase,
+      origin: 'ai_draft',
+      tags: ['ai-draft', 'pantry-rescue', 'high-protein', 'low-gl'],
+      sourceUrl: undefined,
+      importedFactsOnly: true,
+      prepMinutes: Math.min(request.maxPrepMinutes ?? 15, 15),
+      personalMealAndMedicationNotes:
+        'AI-drafted from expiring pantry items and validated against deterministic nutrition & clinical safety gates.',
+      syncMeta: {
+        version: 1,
+        updatedAt: now,
+        idempotencyKey: makeId('idem'),
+      },
+    };
+    db.recipes.unshift(drafted);
+    saveDb(db);
+    return drafted;
   },
 
   async listRankedRecipes(householdId: UUIDv7, _profileId: UUIDv7): Promise<Recipe[]> {

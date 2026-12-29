@@ -515,7 +515,14 @@
         "version": 1,
         "updatedAt": "2026-12-28T18:00:00Z",
         "idempotencyKey": "01940f00-0005-7000-8000-000000000091"
-      }
+      },
+      "origin": "curated",
+      "tags": [
+        "high-protein",
+        "low-gl",
+        "dinner",
+        "pantry-rescue"
+      ]
     },
     {
       "id": "01940f00-0005-7000-8000-000000000002",
@@ -638,7 +645,14 @@
         "version": 1,
         "updatedAt": "2026-12-28T18:00:00Z",
         "idempotencyKey": "01940f00-0005-7000-8000-000000000092"
-      }
+      },
+      "origin": "curated",
+      "tags": [
+        "high-protein",
+        "low-gl",
+        "quick",
+        "pantry-rescue"
+      ]
     },
     {
       "id": "01940f00-0005-7000-8000-000000000003",
@@ -747,7 +761,13 @@
         "version": 1,
         "updatedAt": "2026-12-28T18:00:00Z",
         "idempotencyKey": "01940f00-0005-7000-8000-000000000093"
-      }
+      },
+      "origin": "curated",
+      "tags": [
+        "high-protein",
+        "low-gl",
+        "allergen-test"
+      ]
     },
     {
       "id": "01940f00-0005-7000-8000-000000000004",
@@ -848,7 +868,14 @@
         "version": 1,
         "updatedAt": "2026-12-28T18:00:00Z",
         "idempotencyKey": "01940f00-0005-7000-8000-000000000094"
-      }
+      },
+      "origin": "curated",
+      "tags": [
+        "high-protein",
+        "no-cook",
+        "quick",
+        "sodium-test"
+      ]
     }
   ],
   "shoppingItems": [

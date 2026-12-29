@@ -247,6 +247,9 @@ CREATE TABLE recipes (
   id TEXT PRIMARY KEY,                         -- UUIDv7
   household_id TEXT NOT NULL,
   title TEXT NOT NULL,
+  origin TEXT NOT NULL DEFAULT 'curated'
+    CHECK (origin IN ('curated', 'url_import', 'ai_draft', 'user_manual')),
+  tags_json TEXT NOT NULL DEFAULT '[]',
   source_url TEXT,
   servings INTEGER NOT NULL DEFAULT 2,
   prep_minutes INTEGER NOT NULL,

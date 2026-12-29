@@ -8,6 +8,8 @@ import type {
   ConsolidatedShoppingItem,
   CoreSubstitutionRule,
   FridgeScanProposal,
+  ManualRecipeInput,
+  PantryDraftRequest,
   NutritionCostAnalytics,
   PantryItem,
   PersonalMatchingMemoryEntry,
@@ -138,6 +140,18 @@ export const httpApiClient: ApiClient = {
     fetchJson<Recipe>(`/households/${householdId}/recipes/import`, {
       method: 'POST',
       body: JSON.stringify({ url }),
+    }),
+
+  createManualRecipe: (input: ManualRecipeInput) =>
+    fetchJson<Recipe>(`/households/${input.householdId}/recipes`, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  draftRecipeFromPantry: (request: PantryDraftRequest) =>
+    fetchJson<Recipe>(`/households/${request.householdId}/recipes/draft-from-pantry`, {
+      method: 'POST',
+      body: JSON.stringify(request),
     }),
 
   listRankedRecipes: (householdId, profileId) =>

@@ -483,10 +483,40 @@ export interface FourPillarScore {
   costPrepFit20: number;
 }
 
+export type RecipeOrigin = 'curated' | 'url_import' | 'ai_draft' | 'user_manual';
+
+export interface ManualRecipeInput {
+  householdId: UUIDv7;
+  title: string;
+  servingsBase: number;
+  prepMinutes: number;
+  cookMinutes: number;
+  ingredients: Array<{
+    rawLine: string;
+    displayName: string;
+    quantity: number;
+    unit: string;
+    isPantryStaple?: boolean;
+  }>;
+  steps: RecipeStep[];
+  personalMealAndMedicationNotes?: string;
+  tags?: string[];
+}
+
+export interface PantryDraftRequest {
+  householdId: UUIDv7;
+  profileId: UUIDv7;
+  pantryItemIds: UUIDv7[];
+  cuisinePreference?: string;
+  maxPrepMinutes?: number;
+}
+
 export interface Recipe {
   id: UUIDv7;
   householdId: UUIDv7;
   title: string;
+  origin?: RecipeOrigin;
+  tags?: string[];
   sourceUrl?: string;
   /** Enforces copyright-safe import (facts only, no scraped headnotes/photos) */
   importedFactsOnly: true;
@@ -667,8 +697,10 @@ export interface ApiClient {
   markPantryItemUsed?(pantryItemId: UUIDv7, idempotencyKey: UUIDv7): Promise<void>;
   scanFridgePhoto(formData: FormData): Promise<FridgeScanProposal>;
 
-  // Recipes, Scoring & Diff
+  // Recipes, Library, Scoring & Diff
   importRecipeUrl(url: string, householdId: UUIDv7): Promise<Recipe>;
+  createManualRecipe(input: ManualRecipeInput): Promise<Recipe>;
+  draftRecipeFromPantry(request: PantryDraftRequest): Promise<Recipe>;
   listRankedRecipes(householdId: UUIDv7, profileId: UUIDv7): Promise<Recipe[]>;
   getRecipe(recipeId: UUIDv7): Promise<Recipe | null>;
   getRecipeDiff(

@@ -129,7 +129,9 @@ export const MobileCookPage: React.FC = () => {
         showToast(`Marked step ${nextStep.stepNumber} done`, 'success');
       }
     } else if (lower.includes('timer')) {
-      const stepWithTimer = recipe.steps.find((s) => s.timerSeconds);
+      const stepWithTimer =
+        recipe.steps.find((s) => !checkedSteps[s.stepNumber] && s.timerSeconds) ??
+        recipe.steps.find((s) => s.timerSeconds);
       if (stepWithTimer?.timerSeconds) {
         startStepTimer(stepWithTimer.stepNumber, stepWithTimer.timerSeconds);
         showToast(`Started timer for step ${stepWithTimer.stepNumber}`, 'info');
@@ -148,7 +150,7 @@ export const MobileCookPage: React.FC = () => {
       servingMultiplier: scale,
       createLeftoverItem: createLeftover,
       idempotencyKey: makeIdempotencyKey('cook'),
-      deviceId: 'mobile-cook-mode',
+      deviceId: 'cook-mode',
     });
     await refreshAll();
     setFinished(true);
@@ -162,7 +164,7 @@ export const MobileCookPage: React.FC = () => {
 
   if (!recipe) {
     return (
-      <div className="mx-auto max-w-xl p-6 text-sm text-[#4B5563]">
+      <div className="mx-auto max-w-4xl p-6 text-sm text-[#4B5563]">
         Loading recipe for Cook Mode…
       </div>
     );
@@ -172,14 +174,14 @@ export const MobileCookPage: React.FC = () => {
   const hideFoodSequencing = isFoodSequencingSuppressed(activeProfile);
 
   return (
-    <div className="mx-auto max-w-xl p-4 space-y-4">
+    <div className="mx-auto max-w-4xl p-4 lg:p-6 space-y-5">
       <header className="space-y-3">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-[#006B4E]">
               Hands-Free Cook Mode
             </p>
-            <h1 className="text-xl font-bold tracking-tight text-[#111827] leading-snug">
+            <h1 className="text-xl lg:text-2xl font-bold tracking-tight text-[#111827] leading-snug">
               {recipe.title}
             </h1>
           </div>
@@ -187,7 +189,7 @@ export const MobileCookPage: React.FC = () => {
             type="button"
             onClick={() => setWakeLockOn((w) => !w)}
             aria-pressed={wakeLockOn}
-            className={`inline-flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold ${
+            className={`inline-flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-lg border px-3.5 text-xs font-semibold ${
               wakeLockOn
                 ? 'border-[#009E73] bg-[#009E73] text-white'
                 : 'border-[#D1D5DB] bg-white text-[#374151]'
@@ -200,37 +202,41 @@ export const MobileCookPage: React.FC = () => {
 
         <NutritionBadge nutrition={recipe.nutritionPerServing} carbBasis={carbBasis} size="md" />
 
-        {/* Serving Scaler + Swap Drawer Trigger */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1 rounded-lg border border-[#DCE2EA] bg-white p-1">
-            {([0.5, 1, 2] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setScale(m)}
-                className={`min-h-[44px] min-w-[52px] rounded-md text-sm font-bold tabular-nums ${
-                  scale === m ? 'bg-[#0072B2] text-white' : 'text-[#374151]'
-                }`}
-              >
-                {m}x
-              </button>
-            ))}
+        {/* Serving Scaler + Swap Drawer + Voice Control */}
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-6 flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1 rounded-lg border border-[#DCE2EA] bg-white p-1">
+              {([0.5, 1, 2] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setScale(m)}
+                  className={`min-h-[44px] min-w-[52px] rounded-md text-sm font-bold tabular-nums ${
+                    scale === m ? 'bg-[#0072B2] text-white' : 'text-[#374151]'
+                  }`}
+                >
+                  {m}x
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSwapDrawerOpen(true)}
+              className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border border-[#0072B2]/45 bg-[#0072B2]/8 px-3.5 text-xs font-semibold text-[#005485]"
+            >
+              <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+              Verified Swaps
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setSwapDrawerOpen(true)}
-            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border border-[#0072B2]/45 bg-[#0072B2]/8 px-3.5 text-xs font-semibold text-[#005485]"
-          >
-            <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-            Verified Swaps
-          </button>
-        </div>
 
-        <VoiceControlButton
-          label="Hold to Control (Voice)"
-          suggestedCommands={['Mark next step done', 'Start timer', 'Open swaps']}
-          onConfirmTranscript={handleVoiceCommand}
-        />
+          <div className="md:col-span-6">
+            <VoiceControlButton
+              label="Hold to Control (Voice)"
+              suggestedCommands={['Mark next step done', 'Start timer', 'Open swaps']}
+              onConfirmTranscript={handleVoiceCommand}
+            />
+          </div>
+        </div>
       </header>
 
       {/* Active Timer Banner */}
@@ -348,7 +354,7 @@ export const MobileCookPage: React.FC = () => {
               Logged signed pantry deductions!
             </div>
             <Link
-              to="/m/pantry"
+              to="/pantry"
               className="flex min-h-[48px] items-center justify-center rounded-lg bg-[#0072B2] text-sm font-semibold text-white"
             >
               View Pantry &amp; Leftover Countdown

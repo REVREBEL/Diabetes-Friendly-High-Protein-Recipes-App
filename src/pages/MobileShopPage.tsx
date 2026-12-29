@@ -102,9 +102,9 @@ export const MobileShopPage: React.FC = () => {
   const uncheckedCount = allItems.filter((i) => !i.checked).length;
 
   return (
-    <div className="mx-auto max-w-xl p-4 space-y-4">
+    <div className="mx-auto max-w-5xl p-4 lg:p-6 space-y-5">
       <header className="space-y-3">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-xl font-bold tracking-tight text-[#111827]">Shopping List</h1>
             <p className="text-xs text-[#4B5563]">
@@ -114,58 +114,59 @@ export const MobileShopPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setAmazonOpen(true)}
-            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border border-[#009E73]/50 bg-[#009E73]/10 px-3 text-xs font-semibold text-[#006B4E]"
+            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-lg border border-[#009E73]/50 bg-[#009E73]/10 px-3.5 text-xs font-semibold text-[#006B4E]"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             Amazon Sync
           </button>
         </div>
 
-        {/* Store Aisle Order vs Recipe Grouping toggle */}
-        <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#DCE2EA] bg-white p-1">
-          <button
-            type="button"
-            onClick={() => setGroupBy('aisle')}
-            className={`min-h-[44px] rounded-md text-xs font-semibold ${
-              groupBy === 'aisle' ? 'bg-[#0072B2] text-white' : 'text-[#374151]'
-            }`}
-          >
-            Store Aisle Order
-          </button>
-          <button
-            type="button"
-            onClick={() => setGroupBy('recipe')}
-            className={`min-h-[44px] rounded-md text-xs font-semibold ${
-              groupBy === 'recipe' ? 'bg-[#0072B2] text-white' : 'text-[#374151]'
-            }`}
-          >
-            Recipe Grouping
-          </button>
-        </div>
+        {/* Controls Bar: Grouping Toggle + Quick Capture */}
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-1 rounded-lg border border-[#DCE2EA] bg-white p-1">
+            <button
+              type="button"
+              onClick={() => setGroupBy('aisle')}
+              className={`min-h-[44px] rounded-md text-xs font-semibold ${
+                groupBy === 'aisle' ? 'bg-[#0072B2] text-white' : 'text-[#374151]'
+              }`}
+            >
+              Store Aisle Order
+            </button>
+            <button
+              type="button"
+              onClick={() => setGroupBy('recipe')}
+              className={`min-h-[44px] rounded-md text-xs font-semibold ${
+                groupBy === 'recipe' ? 'bg-[#0072B2] text-white' : 'text-[#374151]'
+              }`}
+            >
+              Recipe Grouping
+            </button>
+          </div>
 
-        {/* Quick In-Store Capture: Barcode + Push-to-Talk Voice */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => setBarcodeOpen(true)}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-4 text-sm font-semibold text-[#111827] hover:bg-[#F3F4F6]"
-          >
-            <Barcode className="h-4 w-4 text-[#0072B2]" aria-hidden="true" />
-            Barcode / Label OCR
-          </button>
-          <VoiceControlButton
-            label="Hold to Add by Voice"
-            suggestedCommands={['Add baby spinach', 'Add Greek yogurt 32oz', 'Add lemon']}
-            onConfirmTranscript={(text) => {
-              const cleaned = text.replace(/^add\s+/i, '').trim();
-              if (cleaned) addQuickItem(cleaned, 'voice_add');
-            }}
-          />
+          <div className="lg:col-span-7 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setBarcodeOpen(true)}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-4 text-sm font-semibold text-[#111827] hover:bg-[#F3F4F6]"
+            >
+              <Barcode className="h-4 w-4 text-[#0072B2]" aria-hidden="true" />
+              Barcode / Label OCR
+            </button>
+            <VoiceControlButton
+              label="Hold to Add by Voice"
+              suggestedCommands={['Add baby spinach', 'Add Greek yogurt 32oz', 'Add lemon']}
+              onConfirmTranscript={(text) => {
+                const cleaned = text.replace(/^add\s+/i, '').trim();
+                if (cleaned) addQuickItem(cleaned, 'voice_add');
+              }}
+            />
+          </div>
         </div>
       </header>
 
-      {/* Check-off List */}
-      <div className="space-y-4">
+      {/* Responsive Check-off List Grid */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {grouped.map(([group, items]) => (
           <section
             key={group}

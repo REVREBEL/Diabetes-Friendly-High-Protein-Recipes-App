@@ -9,11 +9,10 @@ import {
   RotateCcw,
   Search,
   ShoppingCart,
-  UserCheck,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { DEFAULT_RECEIPT_ID, DEFAULT_RECIPE_ID, formatProfilePill } from '../utils/format';
+import { DEFAULT_RECEIPT_ID, DEFAULT_RECIPE_ID } from '../utils/format';
 
 interface CommandItem {
   id: string;
@@ -28,9 +27,6 @@ export const CommandPalette: React.FC = () => {
   const {
     commandPaletteOpen,
     setCommandPaletteOpen,
-    profiles,
-    activeProfile,
-    switchProfile,
     recipes,
     receipts,
     resetDemoData,
@@ -56,7 +52,7 @@ export const CommandPalette: React.FC = () => {
       {
         id: 'nav-planner',
         group: 'Navigate',
-        label: 'Meal Planner & Diff Workbench',
+        label: 'Meal Planner',
         hint: '/planner',
         icon: <LayoutGrid className="h-4 w-4 text-[#0072B2]" />,
         action: () => navigate('/planner'),
@@ -103,19 +99,6 @@ export const CommandPalette: React.FC = () => {
       },
     ];
 
-    for (const p of profiles) {
-      list.push({
-        id: `profile-${p.id}`,
-        group: 'Switch Clinical Profile',
-        label: `${p.displayName}${p.id === activeProfile?.id ? ' (Active)' : ''}`,
-        hint: formatProfilePill(p),
-        icon: <UserCheck className="h-4 w-4 text-[#0072B2]" />,
-        action: () => {
-          void switchProfile(p.id);
-        },
-      });
-    }
-
     for (const r of recipes) {
       if (!r.clinicalBadges.stage1Exclusion.blocked) {
         list.push({
@@ -141,7 +124,7 @@ export const CommandPalette: React.FC = () => {
     });
 
     return list;
-  }, [activeProfile, navigate, profiles, receipts, recipes, resetDemoData, switchProfile]);
+  }, [navigate, receipts, recipes, resetDemoData]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -202,7 +185,7 @@ export const CommandPalette: React.FC = () => {
                 runSelected(filtered[selectedIndex]);
               }
             }}
-            placeholder="Jump to route, switch profile, or cook a recipe…"
+            placeholder="Jump to route or cook a recipe…"
             className="w-full bg-transparent text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
           />
           <button

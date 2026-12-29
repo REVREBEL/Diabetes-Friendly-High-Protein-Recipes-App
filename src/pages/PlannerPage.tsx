@@ -253,7 +253,7 @@ export const PlannerPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-lg font-bold tracking-tight text-[#111827]">
-              Caregiver Meal Planner &amp; Diff Workbench
+              Meal Planner
             </h1>
             <p className="text-xs text-[#4B5563]">
               Deterministic 4-pillar ranking · {carbBasisRegionNote(carbBasis)}

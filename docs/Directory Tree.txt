@@ -1,0 +1,15 @@
+diabetes-recipe-app/
+├── docs/
+│   ├── APPLICATION_PROFILE.md      # Paste your Application Profile-v2 from Gemini Notebook
+│   └── AI_STUDIO_RULES.md          # Short non-negotiable UI/safety guardrails
+├── src/
+│   ├── types/
+│   │   └── contracts.ts            # Paste the contracts.ts artifact from Gemini Notebook
+│   ├── db/
+│   │   ├── schema.sql              # Real SQLite DDL (below) — ready for hosted backend
+│   │   └── seed.json               # Mock rows (below) — powers AI Studio & future DB seed
+│   └── services/
+│       ├── mockApiClient.ts        # localStorage-backed adapter reading seed.json
+│       ├── httpApiClient.ts        # Stub for future hosted SQLite API
+│       └── uploadQueue.ts          # Simple browser retry queue for offline receipt photos
+└── README.md
